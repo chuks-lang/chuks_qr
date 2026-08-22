@@ -17,7 +17,7 @@ chuks add @chuks/qr
 ## Usage
 
 ```chuks
-import { terminal, matrix, svg } from "@chuks/qr"
+import { terminal, matrix, svg } from "pkg/@chuks/qr"
 
 // A scannable QR straight to the terminal (colours forced so it reads on any theme):
 print(terminal("chuks://192.168.1.195:7799"))
@@ -32,14 +32,14 @@ const doc: string = svg("https://cleset.studio", 8)
 
 ## API
 
-| Function | Returns | Description |
-| --- | --- | --- |
-| `matrix(text)` | `[][]int` | Module matrix at EC level M, smallest fitting version, best mask. `1` is dark, `0` is light. |
-| `matrixEc(text, level)` | `[][]int` | Same, at an explicit EC level: `"L"`, `"M"`, `"Q"`, or `"H"`. |
-| `matrixMasked(text, level, mask)` | `[][]int` | Same, forcing a specific mask pattern `0`-`7` instead of the automatic choice. Mostly for testing. |
-| `terminal(text)` | `string` | A scannable QR for the terminal (half-block rows, forced black/white, 2-module quiet zone), EC level M. |
-| `terminalEc(text, level)` | `string` | Terminal QR at an explicit EC level. |
-| `svg(text, scale)` | `string` | A self-contained SVG document, `scale` pixels per module, 4-module quiet zone. |
+| Function                          | Returns   | Description                                                                                             |
+| --------------------------------- | --------- | ------------------------------------------------------------------------------------------------------- |
+| `matrix(text)`                    | `[][]int` | Module matrix at EC level M, smallest fitting version, best mask. `1` is dark, `0` is light.            |
+| `matrixEc(text, level)`           | `[][]int` | Same, at an explicit EC level: `"L"`, `"M"`, `"Q"`, or `"H"`.                                           |
+| `matrixMasked(text, level, mask)` | `[][]int` | Same, forcing a specific mask pattern `0`-`7` instead of the automatic choice. Mostly for testing.      |
+| `terminal(text)`                  | `string`  | A scannable QR for the terminal (half-block rows, forced black/white, 2-module quiet zone), EC level M. |
+| `terminalEc(text, level)`         | `string`  | Terminal QR at an explicit EC level.                                                                    |
+| `svg(text, scale)`                | `string`  | A self-contained SVG document, `scale` pixels per module, 4-module quiet zone.                          |
 
 Higher EC levels survive more damage but need a larger code for the same text: `L` recovers
 about 7% of the code, `M` about 15%, `Q` about 25%, `H` about 30%.
