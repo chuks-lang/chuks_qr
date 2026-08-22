@@ -1,0 +1,11 @@
+{
+  "name": "@chuks/qr",
+  "version": "0.1.0",
+  "description": "Pure-Chuks QR code generator — byte mode, versions 1-10, EC levels L/M/Q/H, full mask selection. Renders to a module matrix, a scannable ANSI terminal QR, or SVG. No native deps; runs identically on the Chuks VM and AOT.",
+  "entry": "src/index.chuks",
+  "author": "Chuks Team",
+  "license": "MIT",
+  "keywords": ["qr", "qrcode", "barcode", "terminal", "svg", "reed-solomon"],
+  "repository": "https://github.com/chuks-lang/chuks_qr",
+  "dependencies": {}
+}
