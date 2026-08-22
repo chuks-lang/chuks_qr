@@ -45,7 +45,7 @@ check("A", "M", 0, [
         "101110101100100010001",
         "100000100110001000110",
         "111111101000101010111",
-    ])
+])
 
 check("chuks://x.io", "M", 3, [
         "111111101101101111111",
@@ -69,7 +69,7 @@ check("chuks://x.io", "M", 3, [
         "101110101001101101000",
         "100000100100011110001",
         "111111101110111011100",
-    ])
+])
 
 check("HELLO WORLD", "H", 5, [
         "1111111010110001101111111",
@@ -97,14 +97,14 @@ check("HELLO WORLD", "H", 5, [
         "1011101000011001001101001",
         "1000001001110100010111001",
         "1111111001110000010010101",
-    ])
+])
 
 // the default entry point (auto version + penalty-minimising mask) is well-formed
 const auto: [][]int = matrix("chuks://192.168.1.195:7799")
 if (auto.length != 25) { print("FAIL auto size: got " + string(auto.length) + " want 25\n"); failures = failures + 1 }
 else { print("ok  matrix() auto version/mask (25x25)\n") }
 
-const t: string = terminal("https://cleset.studio")
+const t: string = terminal("https://google.com")
 if (t.length < 100) { print("FAIL terminal too short\n"); failures = failures + 1 }
 else { print("ok  terminal render (" + string(t.length) + " bytes)\n") }
 
